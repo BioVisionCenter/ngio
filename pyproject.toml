@@ -54,7 +54,7 @@ dependencies = [
     "aiohttp>=3.9",
     "dask[array]>=2025.12",  # 2025.11.0 raises to_zarr's rechunk PerformanceWarning
     # "xarray", still not used
-    "ome-zarr-models>=1.4",   # `ValidTransform` was added in 1.4
+    "ome-zarr-models>=1.4,<2",   # `ValidTransform` was added in 1.4
     "pooch>=1.8",
     "polars>=1.0",
     "pyarrow>=16",            # 15 caps numpy<2

@@ -4540,7 +4540,7 @@ packages:
   - filelock>=3.12
   - fsspec>=2025.3
   - numpy>=2.0
-  - ome-zarr-models>=1.4
+  - ome-zarr-models>=1.4,<2
   - pandas>=2.2.2
   - pillow>=10
   - polars>=1.0
