@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Chores
+
+- Pin `ome-zarr-models>=1.4,<2`. ome-zarr-models-py 2.0 will integrate yaozarrs and ship breaking changes; the upper bound keeps existing ngio installs from resolving to it ([ome-zarr-models-py#491](https://github.com/ome-zarr-py/ome-zarr-models-py/issues/491), [#300](https://github.com/BioVisionCenter/ngio/pull/300)).
+
 ## [v1.1.5]
 
 ### Fixes
