@@ -128,6 +128,21 @@ def test_confidence_is_a_recognised_column(caplog):
     assert "confidence" not in caplog.text
 
 
+@pytest.mark.parametrize("column", ["class", "mean intensity", "_score"])
+def test_extra_column_not_an_attribute_name_roundtrip(tmp_path: Path, column: str):
+    store = tmp_path / "roi_table.zarr"
+    rois = [_make_roi("roi1", **{column: 1.5}), _make_roi("roi2", **{column: 2.5})]
+    write_table(store=store, table=RoiTableV1(rois=rois), backend="csv")
+
+    table = open_table(store=store)
+    assert isinstance(table, RoiTableV1)
+    assert [roi.model_extra for roi in table.rois()] == [{column: 1.5}, {column: 2.5}]
+
+    # Adding a ROI rebuilds the table from the ROIs that were read.
+    table.add(_make_roi("roi3", **{column: 3.5}))
+    assert table.dataframe[column].to_list() == [1.5, 2.5, 3.5]
+
+
 def test_read_unknown_extra_column_warning(caplog):
     df = _valid_roi_df()
     df["strange_extra"] = ["a", "b"]

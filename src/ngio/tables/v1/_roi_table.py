@@ -120,6 +120,14 @@ def _dataframe_to_rois(
     for col in extra_columns:
         _check_optional_columns(col)
 
+    # Extras are read by position: `itertuples` renames columns that are not valid
+    # attribute names (`class`, `mean intensity`). Position 0 is the index.
+    extra_positions = {
+        col: idx
+        for idx, col in enumerate(dataframe.columns, start=1)
+        if col in extra_columns
+    }
+
     label_is_index = True if dataframe.index.name == "label" else False
 
     extras = {}
@@ -131,7 +139,7 @@ def _dataframe_to_rois(
     for row in rows:
         # check if optional columns are present
         if len(extra_columns) > 0:
-            extras = {col: getattr(row, col, None) for col in extra_columns}
+            extras = {col: row[idx] for col, idx in extra_positions.items()}
 
         z_micrometer = getattr(row, "z_micrometer", None)
         z_length_micrometer = getattr(row, "len_z_micrometer", None)

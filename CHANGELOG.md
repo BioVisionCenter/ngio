@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixes
+
+- ROI tables keep extra columns whose name is not a valid Python attribute name, such as `class`, `mean intensity` or `_score`. They were read back as `None`, so adding a ROI to such a table and writing it again erased the column.
+
 ## [v1.1.6]
 
 ### Chores
