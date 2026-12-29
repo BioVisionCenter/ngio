@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixes
+
+- ROI tables keep extra columns whose name is not a valid Python attribute name, such as `class`, `mean intensity` or `_score`. They were read back as `None`, so adding a ROI to such a table and writing it again erased the values ([#305](https://github.com/BioVisionCenter/ngio/pull/305)).
+
 ## [v1.1.6]
 
 ### Chores
